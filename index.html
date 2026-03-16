@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Storage Demo</title>
+</head>
+<body>
+
+  <h2>LocalStorage vs SessionStorage</h2>
+
+  <input type="text" id="inp" placeholder="Enter something">
+
+  <button onclick="saveLocal()">Save Local</button>
+  <button onclick="saveSession()">Save Session</button>
+
+  <button onclick="showLocal()">Show Local</button>
+  <button onclick="showSession()">Show Session</button>
+
+  <p id="result"></p>
+
+  <script>
+    function saveLocal() {
+      let val = document.getElementById("inp").value;
+      localStorage.setItem("data", val);
+      document.getElementById("result").innerText = "Saved in LocalStorage";
+    }
+
+    function saveSession() {
+      let val = document.getElementById("inp").value;
+      sessionStorage.setItem("data", val);
+      document.getElementById("result").innerText = "Saved in SessionStorage";
+    }
+
+    function showLocal() {
+      let val = localStorage.getItem("data");
+      document.getElementById("result").innerText = "LocalStorage: " + val;
+    }
+
+    function showSession() {
+      let val = sessionStorage.getItem("data");
+      document.getElementById("result").innerText = "SessionStorage: " + val;
+    }
+  </script>
+
+</body>
+</html>
